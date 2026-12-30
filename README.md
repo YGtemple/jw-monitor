@@ -1,37 +1,17 @@
-<div align="right">
+# 教务入口恢复监测
 
-**[English](README.md)** · [简体中文](README.zh-CN.md)
+我在教务入口不稳定时写了这份监测脚本，让它定时检查入口是否恢复，并留下每次检测的结果，方便判断何时再次打开页面。
 
-</div>
+## 从这里开始
 
-# jw-monitor
+| 文件或目录 | 内容 |
+| --- | --- |
+| [monitor.ps1](monitor.ps1) | 检测逻辑、目标地址与日志配置 |
 
-A PowerShell script that watches course registration and reports when a slot opens.
+## 使用方法
 
-<sub>PowerShell · single script</sub>
+先打开 monitor.ps1，检查目标地址，并把 D:豆包产物教务抢课监测 改成自己的日志目录。然后在 PowerShell 中运行 ./monitor.ps1。默认监测约 45 分钟，每次间隔约 15 秒并附加 0–4 秒随机等待。
 
----
+## 当前状态
 
-## What it does
-
-Polls the registration page on an interval and reports a change — a course that was full now has a seat.
-
-```
-monitor.ps1      poll, compare, notify
-```
-
-## Running
-
-```powershell
-.\monitor.ps1
-```
-
-Edit the course identifiers at the top of the script to match what you are watching.
-
-## Note
-
-Written against a specific registration system. The parsing depends on that page's structure, so it will need adjusting if the page changes.
-
-## License
-
-MIT
+脚本监测入口恢复情况，不读取课程余位，也不提交选课请求。脚本中的 curl -k 会跳过证书验证，因此探测成功仅表示该请求获得响应，不能据此判断 TLS 证书有效。
